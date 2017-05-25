@@ -44,19 +44,19 @@ The resulting URL with the html generated pages is:
 
 * Feel free to generate the html locally as often as you want, but do not commit the regenerated html yet
 
-* When you're finished with your changes, do:
+* When you're finished with your changes, from the doc subdirectory:
 
-  > git checkout -- doc/build
+      git checkout -- doc/build
 
 this resets the generated html to whatever it was on the remote
 
 * Do the following in rapid succession to avoid conflicts:
 
-  > git pull
-
-  > make html
-
-  > git push
+      git pull
+      make html
+      git add ...
+      git commit -m "Update html"
+      git push
 
 ***
 
