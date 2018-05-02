@@ -1,1 +1,1 @@
-Welcome to the cism wiki!
+Welcome to the cism-wrapper wiki!
