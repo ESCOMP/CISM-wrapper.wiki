@@ -192,7 +192,7 @@ See also https://github.com/NCAR/cism_misc-runoff_mapping_inputs
         gridtype     = 'scrip'
         file_roff    = '/glade/p/cesmdata/cseg/inputdata/glc/cism/griddata/SCRIPgrid_greenland_4km_epsg3413_c161223.nc'
         file_ocn     = '/glade/p/cesm/cseg/mapping/grids/gx3v7_120309.nc'
-        file_ocn_coastal_mask = '/glade/p/cesm/cseg/mapping/grids/gx3v7_coast_161214.nc'
+        file_ocn_coastal_mask = '/glade/p/cesm/cseg/mapping/grids/gx3v7_coast_180430.nc'
         file_nn      = 'map_gland4km_epsg3413_to_gx3v7_nn.nc '
         file_smooth  = 'map_gx3v7_coast_to_gx3v7_sm.nc '
         file_new     = 'map_gland4km_to_gx3v7_nnsm_e1000r500_171024.nc'
@@ -256,10 +256,6 @@ See also https://github.com/NCAR/cism_misc-runoff_mapping_inputs
 
      * For these runoff mapping files, messages about "L1 error" and "L2
        error" can be ignored.
-
-     * Until https://github.com/ESMCI/cime/issues/2041, you should
-       expect small conservation errors when mapping to the gx3v7 ocean
-       grid (roughly 8e-5)
 
      * Until https://github.com/ESMCI/cime/issues/2014 is resolved, you
        need to add dimensions to the merged files with something like
