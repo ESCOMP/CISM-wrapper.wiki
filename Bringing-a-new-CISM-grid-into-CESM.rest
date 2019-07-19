@@ -1,1 +1,1 @@
-**This page has been moved to** https://escomp.github.io/cism-docs/cism-in-cesm/master/html/new-grids.html
+**This page has been moved to** https://escomp.github.io/cism-docs/cism-in-cesm/versions/master/html/new-grids.html
