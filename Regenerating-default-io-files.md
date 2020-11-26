@@ -1,5 +1,7 @@
 # This is the procedure for regenerating the default io files that are used by CESM
 
+**This is no longer needed on master, but I'm keeping these directions around for a little while in case it's needed in some older version.**
+
 * Create a CESM case (e.g., any TG compset)
 
 * Run the following commands from within your case directory (the
