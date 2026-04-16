@@ -38,12 +38,23 @@ Note that the default use of this script on Derecho puts a job in the regular qu
 
 `qalter -lwalltime=01:55:00 [jobid]`
 
-It is possible to request a different walltime and queue than the default, with the flags `--walltime` and `--queue`. It's probably a good idea, in general, to run `./create_test --help` and read through the flags and options if curious.
+It is possible to request a different walltime than the default with the flag `--walltime`. It's probably a good idea, in general, to run `./create_test --help` and read through the flags and options if curious.
+
+So, if Derecho is heavily used, you might consider running this test with a short wallclock request with a command like the following:
+
+`qcmd -- ./create_test SMS_Ly6.f09_g17_gris4.T1850Gg.derecho_intel --walltime 00:45:00 `
 
 ## Step 3. Checking the results ## 
 
+The result of this simple `create_test` command is a directory in your scratch space with the name of the test followed by the date and automatically generated test ID. The command also creates a script in your scratch space named `cs.status.[date]_[testid]` and a script named `testreporter`. Running the `./cs.status` script will give you an overview of the results of your test. For more information than that, you can change directories into your test directory.
 
+`cd /glade/derecho/scratch/[user]`
 
+`cd SMS_Ly6.f09_g17_gris4.T1850Gg.derecho_intel.[date]_[testid]/`
+
+This is the case directory for your test case. The model built into the `bld` subdirectory and ran out of the `run` subdirectory. In this case directory, you can see the `CaseStatus` file that is the same as a regular `CaseStatus` and describes all of the xml changes to the case that were made. There is a `README.case` file that describes the compset and grid information for the test. The `TestStatus` file includes the text from the `cs.status` script that we ran before. And there are several logs that are useful to simply understand the test results, such as a `test.[testname].o[jobid]` stdout log file from the super computer, and the `TestStatus.log` file that goes into detail on all of the steps and comparisons done within the test.
+
+Finally, if you go into the `run` subdirectory for this test, you will see all of the required input for the model to run (including the `cism.gris.config` file) and all of the logs and output for the model. In default test cases, the history files are not archived (the short-term archiver does not run) so there should be history files in your `run` directory. Using a `--generate` flag to generate a baseline from a test might move or copy these history files to another location so they can be accessed to compare with other tests. 
 
 ## Editing the .gitmodules file ##
 
