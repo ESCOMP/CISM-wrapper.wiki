@@ -34,6 +34,12 @@ On Derecho, it is a good idea to run this with qcmd
 
 `qcmd -- ./create_test SMS_Ly6.f09_g17_gris4.T1850Gg.derecho_intel`
 
+Note that the default use of this script on Derecho puts a job in the regular queue with a 12:00:00 wallclock time. I will often adjust this in the queue with a `qalter` command.
+
+`qalter -lwalltime=01:55:00 [jobid]`
+
+It is possible to request a different walltime and queue than the default, with the flags `--walltime` and `--queue`. It's probably a good idea, in general, to run `./create_test --help` and read through the flags and options if curious.
+
 ## Step 3. Checking the results ## 
 
 
