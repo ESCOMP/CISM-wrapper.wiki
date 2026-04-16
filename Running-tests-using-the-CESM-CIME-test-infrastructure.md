@@ -117,6 +117,6 @@ And then future tests can be compared against that baseline with a command like:
 
 Coming Soon
 
-## Editing the .gitmodules file ##
+## Appx. Editing the .gitmodules file ##
 
 Coming Soon
