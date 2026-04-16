@@ -97,6 +97,25 @@ So, as an exercise for the user, could you create a test that runs the Antarctic
 `ERS_D_Ly10.f09_g17_ais8.T1850Ga.derecho_intel`
 </details>
 
+## Step 5. Generate and compare against baselines ## 
+
+The CIME test infrastructure doesn't just do fancy complicated tests on all of our grids and compsets. It also will generate a "baseline" directory for you, where the history files are stored and easily referenced. Then, you can create a test that compares against those baselines to make sure that any code modifications you have made do not change answers unexpectedly. The baselines also include namelists as well, so a comparison will check for new, changed or missing namelist fields. 
+
+`--generate [path/to/baselines]` This flag to `create_test` will create a subdirectory of the given path with the same name as the test configuration string and copy history and namelist files into it when the test is _completed successfully_.
+
+`--compare [path/to/baselines]` This flag causes `create_test` to look for a subdirectory of the given path with the same test configuration string and use it in a new step within the test where final history files are compared against the files in the matching test subdirectory. So, baselines must match all testing options or the compare step will fail with an error in the `TestStatus` that says "Missing Baselines". The `TestStatus.log` file includes detailed analysis of the comparisons including how many fields are different, what the RMS errors are, along with max and min differences in fields.
+
+So, for our example test, you might run it once on "clean" code that has not been modified like:
+
+`qcmd -- ./create_test SMS_Ly6.f09_g17_gris4.T1850Gg.derecho_intel --walltime 00:45:00 --generate /glade/derecho/scratch/katec/test_feature_baselines`
+
+And then future tests can be compared against that baseline with a command like:
+
+`qcmd -- ./create_test SMS_Ly6.f09_g17_gris4.T1850Gg.derecho_intel --walltime 00:45:00 --compare /glade/derecho/scratch/katec/test_feature_baselines`
+
+
+
+
 ## Editing the .gitmodules file ##
 
 Coming soon
