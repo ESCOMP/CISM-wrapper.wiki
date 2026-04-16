@@ -56,6 +56,42 @@ This is the case directory for your test case. The model built into the `bld` su
 
 Finally, if you go into the `run` subdirectory for this test, you will see all of the required input for the model to run (including the `cism.gris.config` file) and all of the logs and output for the model. In default test cases, the history files are not archived (the short-term archiver does not run) so there should be history files in your `run` directory. Using a `--generate` flag to generate a baseline from a test might move or copy these history files to another location so they can be accessed to compare with other tests. 
 
+## Step 4. Decoding and modifying the test string ##
+
+In our example case here, we described our test with a complicated and cryptic string of acronyms and codes. Here is a closer look at that string with a decoding line below it.
+
+`SMS_Ly6.f09_g17_gris4.T1850Gg.derecho_intel`
+
+`[Test Type]_[debug]_[Length in unitNumber].[grid alias].[compset].[computer]_[compiler]`
+
+Let's explain this in detail back to front because that is simplest to most complicated.
+
+`[compiler]` can be any compiler available in your CESM port on that machine. On Derecho, we usually test with `intel` and `gnu`
+
+`[computer]` is the CESM name for your machine. On Derecho, that's `derecho`
+
+`[compset]` specifies the active component configuration in this test. For most stand-alone CISM tests, they can be run in a T-G compset so they will likely be one of: `T1850Gg`, `T1850Ga`, or `T1850Gag` where the lower case letters stand for "Greenland" or "Antartica".
+
+`[grid alias]` is the CESM short name for the grid you are using in this test. It will need to be one of the grid aliases listed in `CISM-wrapper-testing\ccs_config\modelgrid_aliases_nuopc.xml` that match the compset chosen in this test.
+
+`[Length in unitNumber]` describes the length of the test. For a smoke test, this just describes how long to run the model. In our example case, the "L" stands for length, "y" stands for "in years", and "6" means 6 years. So, this test runs the model for 6 years. You can also specify test lengths in "m" (months), "d" (days), or "n" (number of steps). In atmospheric model tests, often the length is "Ln9" for 9 timesteps.
+
+`[debug]` is a "D" flag that is added when we want to run the test without optimization and with enhanced debugging output. So, the string above would be increased to include a D like "SMS_D_Ly6" for a debug-mode test.
+
+`[Test type]` is a short string that describes the type of test that is running. Since CESM can handle python code for any test situation, there can be very many of these! The typical ones that we use are:
+
+`SMS` smoke test - run the model for a specific period of time.
+
+`ERS` exact restart test - run the model for a specific period of time and write restart files halfway through. Restart the model from those files and ensure that they are bit-for-bit (b4b) the same as if the model had continued running.
+
+`ERI` hybrid branch restart test - Create "ref1case" and "ref2case" that are clones of the main test case. Do an **initial run** of ref1case writing restarts at the end. Next, do a **hybrid run** in "ref2case" running with ref1 restarts, and writing restarts part-way through. Finally, do a **branch run** in the main case, starting from restarts written in "ref2case", and write restarts part-way through. Restart from these restarts and compare the results with the hybrid restarts to ensure they are the same.
+
+`ERP` exact restart with changing processors - Initial PES set up to their default values. Do an initial run and write restarts halfway through (file suffix base). Half the number of tasks and threads for each component. Do a restart starting from the files written midway(file suffix rest). Compare component history files ‘.base’ and ‘.rest’ at the end of the test.  
+
+More information and longer list of test types can be found in the [CIME documentation](https://esmci.github.io/cime/versions/maint-5.6/html/users_guide/testing.html#testtype).
+
+
+
 ## Editing the .gitmodules file ##
 
 Coming soon
