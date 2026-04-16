@@ -90,7 +90,12 @@ Let's explain this in detail back to front because that is simplest to most comp
 
 More information and longer list of test types can be found in the [CIME documentation](https://esmci.github.io/cime/versions/maint-5.6/html/users_guide/testing.html#testtype).
 
+So, as an exercise for the user, could you create a test that runs the Antarctic ice sheet for 10 years with a check for an exact restart on Derecho using the Gnu compiler?
 
+<details>
+<summary>Answer</summary> 
+`ERS_D_Ly10.f09_g17_ais8.T1850Ga.derecho_intel`
+</details>
 
 ## Editing the .gitmodules file ##
 
