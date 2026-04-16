@@ -113,9 +113,10 @@ And then future tests can be compared against that baseline with a command like:
 
 `qcmd -- ./create_test SMS_Ly6.f09_g17_gris4.T1850Gg.derecho_intel --walltime 00:45:00 --compare /glade/derecho/scratch/katec/test_feature_baselines`
 
+## Step 6. Test Suites ## 
 
-
+Coming Soon
 
 ## Editing the .gitmodules file ##
 
-Coming soon
+Coming Soon
