@@ -20,6 +20,25 @@ At this point, you will need to edit the `.gitmodules` file to point to your des
 
 ## Step 2: Run a test ##
 
+From the root of your CISM-Wrapper checkout, go into the CIME/Scripts directory to find the `create_test` script.
+
+`cd cime/`
+
+A good, basic test to run is a simple "smoke test". This just runs the model for a specified period of time and checks to make sure there are no errors with the default workflow. You will need to use the "qcmd" on Derecho, so setting the PBS_ACCOUNT environment variable will be necessary before calling this script there.
+
+Basic usage
+
+`./create_test SMS_Ly6.f09_g17_gris4.T1850Gg.derecho_intel`
+
+On Derecho, it is a good idea to run this with qcmd
+
+`qcmd -- ./create_test SMS_Ly6.f09_g17_gris4.T1850Gg.derecho_intel`
+
+## Step 3. Checking the results ## 
+
+
 
 
 ## Editing the .gitmodules file ##
+
+Coming soon
