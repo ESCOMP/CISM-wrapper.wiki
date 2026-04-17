@@ -117,6 +117,10 @@ And then future tests can be compared against that baseline with a command like:
 
 Coming Soon
 
+## Step 7. Re-running tests ##
+
+## Step 8. Changing Namelist or Configuration options ##
+
 ## Appx. Editing the .gitmodules file ##
 
 Coming Soon
